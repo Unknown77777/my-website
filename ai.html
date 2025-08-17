@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Favorite Sites</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      color: #333;
+      text-align: center;
+    }
+    header {
+      padding: 50px 20px;
+    }
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.2em;
+    }
+    .link-container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 50px 0;
+    }
+    .link-box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      width: 200px;
+    }
+    .link-box:hover {
+      transform: scale(1.05);
+    }
+    a {
+      text-decoration: none;
+      color: #0077cc;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+    footer {
+      margin-top: 60px;
+      font-size: 0.9em;
+      color: #555;
+    }
+    #clock {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 40px;
+  border: 8px solid #fff;
+  border-radius: 50%;
+  background: #f0f0f0;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  background: #333;
+}
+
+.hour {
+  width: 6px;
+  height: 50px;
+  background: #333;
+}
+
+.minute {
+  width: 4px;
+  height: 70px;
+  background: #666;
+}
+
+.second {
+  width: 2px;
+  height: 90px;
+  background: red;
+}
+
+.center-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to My Web Portal 🌐</h1>
+    <p>Click below to visit your favorite sites</p>
+  </header>
+
+  <div class="link-container">
+    <div class="link-box">
+      <a href="https://www.google.com" target="_blank">🔍 Google</a>
+    </div>
+    <div class="link-box">
+      <a href="https://www.youtube.com" target="_blank">📺 YouTube</a>
+    </div>
+  </div>
+  <div id="clock">
+  <div class="hand hour" id="hourHand"></div>
+  <div class="hand minute" id="minuteHand"></div>
+  <div class="hand second" id="secondHand"></div>
+  <div class="center-dot"></div>
+</div>
+  <!-- Your clock HTML and other content goes here -->
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const sec = now.getSeconds();
+      const min = now.getMinutes();
+      const hr = now.getHours();
+
+      const secDeg = sec * 6;
+      const minDeg = min * 6 + sec * 0.1;
+      const hrDeg = hr * 30 + min * 0.5;
+
+      document.getElementById("secondHand").style.transform = `rotate(${secDeg}deg)`;
+      document.getElementById("minuteHand").style.transform = `rotate(${minDeg}deg)`;
+      document.getElementById("hourHand").style.transform = `rotate(${hrDeg}deg)`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock(); // initial call
+  </script>
+</body>
+</html>
+
+  <footer>
+    &copy; 2025 Made with ❤️ in HTML
+  </footer>
+</body>
+</html>
